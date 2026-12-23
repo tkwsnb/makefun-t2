@@ -1,1 +1,2 @@
-import f from'fs';let n=f.readdirSync('/input')[0],g=s=>s.split('\t')[1].replace(/0*(\d+)/g,(_,s)=>0+s.replace(/./g,'=')+s);try{f.mkdirSync('/output')}catch{}f.writeFileSync('/output/'+n.slice(0,-2)+'out',(''+f.readFileSync('/input/'+n)).match(/.+/g).sort((a,b)=>g(a)<g(b)?-1:g(a)>g(b)).join('\n')+'\n')
+f=require("fs");p=f.readdirSync("/input")[0];try{f.mkdirSync(o="/output/")}catch{}f.writeFileSync(o+p.replace(/in$/,"out"),`${f.readFileSync("/input/"+p)}`
+.match(/.+/g).map((s,i)=>`${s.split`\t`[1].replace(/0*(\d+)/g,(_,n)=>0+n.replace(/./g,"s")+n)}\0${1e5+i}\0${s}\n`).sort().join``.replace(/.*\0/g,""))
