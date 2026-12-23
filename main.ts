@@ -1,0 +1,1 @@
+import f from'fs';let n=f.readdirSync('/input')[0],g=s=>s.split('\t')[1].replace(/0*(\d+)/g,(_,s)=>0+s.replace(/./g,'=')+s);try{f.mkdirSync('/output')}catch{}f.writeFileSync('/output/'+n.replace(/in$/,'out'),(''+f.readFileSync('/input/'+n)).match(/.+/g).sort((a,b)=>g(a)<g(b)?-1:g(a)>g(b)).join('\n')+'\n')
